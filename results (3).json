@@ -1,0 +1,287 @@
+{
+  "device": "cuda",
+  "n_eval": 2000,
+  "model": "openai/clip-vit-base-patch32",
+  "accuracy": 0.8855,
+  "ece": 0.04856023677438495,
+  "ablation_accuracy": {
+    "orig": 0.8855,
+    "blur": 0.2885,
+    "shuffle": 0.4155,
+    "lowres": 0.1305,
+    "null": 0.107
+  },
+  "table": [
+    {
+      "Score": "MSP (baseline)",
+      "AUROC": 0.8775,
+      "95% CI": "[0.857, 0.896]",
+      "AURC (lower better)": 0.0231,
+      "SelAcc@90%": 0.9272,
+      "SelAcc@80%": 0.9556
+    },
+    {
+      "Score": "Neg. entropy",
+      "AUROC": 0.8658,
+      "95% CI": "[0.845, 0.885]",
+      "AURC (lower better)": 0.0245,
+      "SelAcc@90%": 0.9228,
+      "SelAcc@80%": 0.9506
+    },
+    {
+      "Score": "Margin",
+      "AUROC": 0.8782,
+      "95% CI": "[0.857, 0.897]",
+      "AURC (lower better)": 0.023,
+      "SelAcc@90%": 0.9311,
+      "SelAcc@80%": 0.9544
+    },
+    {
+      "Score": "VR-blur (VCD-inspired)",
+      "AUROC": 0.721,
+      "95% CI": "[0.686, 0.756]",
+      "AURC (lower better)": 0.0548,
+      "SelAcc@90%": 0.9067,
+      "SelAcc@80%": 0.9231
+    },
+    {
+      "Score": "VR-null (info. gain)",
+      "AUROC": 0.8394,
+      "95% CI": "[0.811, 0.866]",
+      "AURC (lower better)": 0.0324,
+      "SelAcc@90%": 0.9228,
+      "SelAcc@80%": 0.9488
+    },
+    {
+      "Score": "VR-struct",
+      "AUROC": 0.7587,
+      "95% CI": "[0.725, 0.793]",
+      "AURC (lower better)": 0.0499,
+      "SelAcc@90%": 0.9189,
+      "SelAcc@80%": 0.935
+    },
+    {
+      "Score": "Conf-LR (baseline)",
+      "AUROC": 0.8747,
+      "95% CI": "[0.854, 0.894]",
+      "AURC (lower better)": 0.0237,
+      "SelAcc@90%": 0.9283,
+      "SelAcc@80%": 0.9556
+    },
+    {
+      "Score": "Conf+blur LR (VCD-inspired)",
+      "AUROC": 0.874,
+      "95% CI": "[0.853, 0.893]",
+      "AURC (lower better)": 0.0239,
+      "SelAcc@90%": 0.9278,
+      "SelAcc@80%": 0.9556
+    },
+    {
+      "Score": "RACF (ours)",
+      "AUROC": 0.8648,
+      "95% CI": "[0.841, 0.887]",
+      "AURC (lower better)": 0.027,
+      "SelAcc@90%": 0.9267,
+      "SelAcc@80%": 0.955
+    }
+  ],
+  "ablation": [
+    {
+      "Variant": "RACF (full)",
+      "AUROC": 0.8648,
+      "95% CI": "[0.842, 0.887]",
+      "dAUROC vs full": 0.0,
+      "dAUROC 95% CI": "[+0.000, +0.000]",
+      "AURC": 0.027
+    },
+    {
+      "Variant": "w/o confidence features",
+      "AUROC": 0.8316,
+      "95% CI": "[0.803, 0.858]",
+      "dAUROC vs full": -0.0337,
+      "dAUROC 95% CI": "[-0.049, -0.018]",
+      "AURC": 0.0375
+    },
+    {
+      "Variant": "w/o blur",
+      "AUROC": 0.8651,
+      "95% CI": "[0.842, 0.886]",
+      "dAUROC vs full": 0.0004,
+      "dAUROC 95% CI": "[-0.002, +0.003]",
+      "AURC": 0.027
+    },
+    {
+      "Variant": "w/o shuffle",
+      "AUROC": 0.869,
+      "95% CI": "[0.846, 0.890]",
+      "dAUROC vs full": 0.0042,
+      "dAUROC 95% CI": "[+0.002, +0.007]",
+      "AURC": 0.0256
+    },
+    {
+      "Variant": "w/o lowres",
+      "AUROC": 0.8686,
+      "95% CI": "[0.846, 0.890]",
+      "dAUROC vs full": 0.0037,
+      "dAUROC 95% CI": "[+0.001, +0.008]",
+      "AURC": 0.026
+    },
+    {
+      "Variant": "w/o null (prior) counterfactual",
+      "AUROC": 0.863,
+      "95% CI": "[0.838, 0.885]",
+      "dAUROC vs full": -0.0018,
+      "dAUROC 95% CI": "[-0.008, +0.003]",
+      "AURC": 0.0283
+    },
+    {
+      "Variant": "KL features only (no flips)",
+      "AUROC": 0.8642,
+      "95% CI": "[0.840, 0.886]",
+      "dAUROC vs full": -0.0008,
+      "dAUROC 95% CI": "[-0.008, +0.005]",
+      "AURC": 0.0285
+    },
+    {
+      "Variant": "Flip features only (no KL)",
+      "AUROC": 0.8716,
+      "95% CI": "[0.850, 0.891]",
+      "dAUROC vs full": 0.0066,
+      "dAUROC 95% CI": "[+0.002, +0.011]",
+      "AURC": 0.025
+    },
+    {
+      "Variant": "Conf + blur only",
+      "AUROC": 0.8742,
+      "95% CI": "[0.854, 0.892]",
+      "dAUROC vs full": 0.0093,
+      "dAUROC 95% CI": "[+0.002, +0.016]",
+      "AURC": 0.0238
+    },
+    {
+      "Variant": "Conf + null only",
+      "AUROC": 0.8731,
+      "95% CI": "[0.852, 0.893]",
+      "dAUROC vs full": 0.0082,
+      "dAUROC 95% CI": "[+0.003, +0.013]",
+      "AURC": 0.0245
+    },
+    {
+      "Variant": "Conf only (= Conf-LR)",
+      "AUROC": 0.8747,
+      "95% CI": "[0.854, 0.893]",
+      "dAUROC vs full": 0.0098,
+      "dAUROC 95% CI": "[+0.002, +0.017]",
+      "AURC": 0.0237
+    }
+  ],
+  "certified": [
+    {
+      "alpha": 0.02,
+      "Gate": "MSP",
+      "mean coverage": 0.0,
+      "certified splits": 0.0,
+      "mean test risk": NaN,
+      "test risk > alpha": 0.0
+    },
+    {
+      "alpha": 0.02,
+      "Gate": "Conf-LR",
+      "mean coverage": 0.0,
+      "certified splits": 0.0,
+      "mean test risk": NaN,
+      "test risk > alpha": 0.0
+    },
+    {
+      "alpha": 0.02,
+      "Gate": "VCD-inspired",
+      "mean coverage": 0.0,
+      "certified splits": 0.0,
+      "mean test risk": NaN,
+      "test risk > alpha": 0.0
+    },
+    {
+      "alpha": 0.02,
+      "Gate": "RACF (ours)",
+      "mean coverage": 0.0,
+      "certified splits": 0.0,
+      "mean test risk": NaN,
+      "test risk > alpha": 0.0
+    },
+    {
+      "alpha": 0.05,
+      "Gate": "MSP",
+      "mean coverage": 0.0,
+      "certified splits": 0.0,
+      "mean test risk": NaN,
+      "test risk > alpha": 0.0
+    },
+    {
+      "alpha": 0.05,
+      "Gate": "Conf-LR",
+      "mean coverage": 0.0,
+      "certified splits": 0.0,
+      "mean test risk": NaN,
+      "test risk > alpha": 0.0
+    },
+    {
+      "alpha": 0.05,
+      "Gate": "VCD-inspired",
+      "mean coverage": 0.0,
+      "certified splits": 0.0,
+      "mean test risk": NaN,
+      "test risk > alpha": 0.0
+    },
+    {
+      "alpha": 0.05,
+      "Gate": "RACF (ours)",
+      "mean coverage": 0.0,
+      "certified splits": 0.0,
+      "mean test risk": NaN,
+      "test risk > alpha": 0.0
+    },
+    {
+      "alpha": 0.1,
+      "Gate": "MSP",
+      "mean coverage": 0.9334,
+      "certified splits": 1.0,
+      "mean test risk": 0.0844,
+      "test risk > alpha": 0.14
+    },
+    {
+      "alpha": 0.1,
+      "Gate": "Conf-LR",
+      "mean coverage": 0.9316,
+      "certified splits": 1.0,
+      "mean test risk": 0.0833,
+      "test risk > alpha": 0.07
+    },
+    {
+      "alpha": 0.1,
+      "Gate": "VCD-inspired",
+      "mean coverage": 0.932,
+      "certified splits": 1.0,
+      "mean test risk": 0.0831,
+      "test risk > alpha": 0.08
+    },
+    {
+      "alpha": 0.1,
+      "Gate": "RACF (ours)",
+      "mean coverage": 0.9364,
+      "certified splits": 1.0,
+      "mean test risk": 0.0849,
+      "test risk > alpha": 0.11
+    }
+  ],
+  "H1_auroc_vr_null": 0.8393673916742077,
+  "H2_delta_vs_confLR": [
+    -0.009743283748874466,
+    -0.017484728740272674,
+    -0.00216594331939482
+  ],
+  "H3_delta_vs_msp": [
+    -0.012534796559664736,
+    -0.02090413895984975,
+    -0.004284726945886744
+  ]
+}
